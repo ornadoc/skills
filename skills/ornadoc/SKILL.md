@@ -71,13 +71,13 @@ Spacing: padding, margin, margin-top, margin-right, margin-bottom, margin-left, 
 
 - **Raw HTML is removed**, and an HTML block loses its text too. `orna check` does not report it. Use blocks, `:span[...]` and CSS properties.
 - **Do not invent names.** An unknown block, option, property or front matter key is an error. Your own values go under `vars:`.
-- **What `orna check` does not report:** an undefined `{{variable}}` or an unknown `:name[text]` (both are printed as typed), a broken link in a single document, and an extra `:::`.
+- **What `orna check` does not report:** an undefined `{{variable}}` or an unknown `:name[text]` (both are printed as typed), a link from a single document to another file that does not exist, and an extra `:::`.
 - **Comments** in front matter and `.ornarc` are a `#` and a space, on their own line or after a value: `name: light # note`.
 - **Close every block**, except the one-line ones: `figure`, `toc`, `include`, `pages`, `search`, `theme-toggle` and `pagebreak` have no closing `:::`. An extra one closes the block around them.
 - **`src:` and image paths** are relative to the document and cannot leave its folder (or the site root). A wrong image path is only a warning, and the image is missing from the PDF.
 - **Colors:** set a text `color` whenever you set a fixed `background-color`, or use theme variables such as `var(--surface-2)` and `var(--accent)`, which work in light and dark. On a `var(--accent)` background, set `color:var(--on-accent)`.
 - **Charts:** pie, donut and stacked charts take no negative numbers. A pie or donut shows only the first series of a CSV file.
-- **Footnotes** must be defined in the same block that uses them. For text outside blocks, the notes can go at the end of the document.
+- **Footnotes** can be defined at the end of the document, or of the slide that uses them, also for text inside blocks. A note defined inside a block works only in that block, and is listed there.
 - **Inline labels** are plain text: no Markdown inside `:badge[...]`.
 - **Diagrams** in `mermaid` fences need a plugin: `orna plugin add https://github.com/ornadoc/plugin-mermaid`. Without it they show as code, and `orna check` does not check their syntax.
 - **PowerPoint slides are exact pictures of the HTML** (needs Chrome), so their text cannot be edited. When the user wants to edit it, add `-editable`: this keeps the content, not the design. Cards become text, an `excel` fence becomes a short placeholder (a `csv` fence stays a table), `pdf: size` is ignored, and includes, SVG and remote images are left out.

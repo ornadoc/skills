@@ -9,7 +9,7 @@ license: MIT
 
 1. In an existing site, read `.ornarc`, `_nav.orna` and one page first, and look for a build script. Match what is there.
 2. Edit the source files, never the output folder.
-3. Run `orna check site`. Fix every error and every `warn` line: a warning, such as a link to a page that does not exist, does not stop the build. Links to addresses (`/setup.html`) and to missing `#anchors` are not checked.
+3. Run `orna check site`. Fix every error and every `warn` line: a warning, such as a link to a page that does not exist, does not stop the build unless `.ornarc` sets `broken-links: error` or `broken-anchors: error` under `lint:`. Links to addresses (`/setup.html`) are not checked.
 4. Run `orna build site -o dist`. If any page has an error, nothing is written.
 
 `orna preview site` serves a live preview and keeps running, so start it in the background or leave it to the user.
