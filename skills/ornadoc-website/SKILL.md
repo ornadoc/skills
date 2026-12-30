@@ -87,6 +87,10 @@ Back to the [docs](/docs/index.orna).
 
 - `sitemap.xml`: `orna plugin add https://github.com/ornadoc/plugin-sitemap`, with the site's address as `url` under `website:`.
 - Google Analytics, with a cookie banner: https://ornadoc.com/plugins/google-analytics/
+- A feed of dated posts: https://ornadoc.com/plugins/feed/
+- Old addresses that forward to new ones, from a `_redirects` file: https://ornadoc.com/plugins/redirects/
+- A Copy button on code blocks: https://ornadoc.com/plugins/code-copy/
+- Reader comments, stored in GitHub Discussions: https://ornadoc.com/plugins/comments/
 
 A plugin can run programs on the computer. Ask the user before you install one.
 
