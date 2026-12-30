@@ -42,7 +42,7 @@ calc:
   share: won / goal * 100 | 0%   # goal is a number under vars:
   growth: change(months.Revenue) | +0.0%
   summer: sum(months.Revenue where Month = Jul or Month = Aug) | $0,0
-where: tests are = != < <= > >=, joined with and / or ("and" binds tighter, no parentheses).
+where: tests are = != < <= > >=, joined with and / or ("and" binds tighter, no parentheses). Quote a value that contains one: Reason = "Study or work".
 Then {{won}} in text, titles and chart lines:, and {{ if ge .won .goal }}...{{ end }}. Functions: sum count average median min max first last previous change, and on any formula roundup(won / goal, 2) rounddown(won, -3).
 
 Blocks start with ":::" plus a name and end with ":::". They nest.
