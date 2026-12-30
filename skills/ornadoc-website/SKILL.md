@@ -81,6 +81,7 @@ Back to the [docs](/docs/index.orna).
 - **Addresses:** `permalink: /hello/` moves a page. Two pages with one address stop the build. `clean-urls: true` needs a web server: folder links do not open from disk.
 - **SEO:** give each page a `title` and a `seo: description`. Hide pages from search engines with `robots: noindex` under `seo:`, or a list under `website:` such as `noindex: drafts/, thank-you.orna`.
 - **Styling:** use theme settings and properties first. For the rest, put a `custom.css` in the site folder: `.orna-card` is every card, `#page-docs-setup` one page, `[data-theme=dark]` dark mode.
+- **Browser caches:** the build adds `?v=` and a hash of the content to the addresses of images, fonts, CSS and JS files, so visitors get a changed file without a hard reload. Do not add your own `?v=`. It is on by default; to change it, set `asset-hash` under `build:` in the top folder's `.ornarc`: `false` for none, or a list of what gets one, such as `asset-hash: images, fonts` (`images`, `fonts`, `css`, `js`).
 - **Other files** are copied as they are, so keep private files out of the site folder. Every `.md` file becomes a public page, a `README.md` too, and "_" hides only `.orna` and `.md` files. Hidden files and symlinks are not published.
 
 ## Plugins for websites
